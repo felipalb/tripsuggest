@@ -18,7 +18,12 @@ from app.db.models import Base
 @lru_cache
 def get_engine() -> AsyncEngine:
     settings = get_settings()
-    return create_async_engine(settings.database_url, pool_pre_ping=True)
+    connect_args: dict = {}
+    if settings.database_unix_socket:
+        connect_args["unix_socket"] = settings.database_unix_socket
+    return create_async_engine(
+        settings.database_url, pool_pre_ping=True, connect_args=connect_args
+    )
 
 
 @lru_cache

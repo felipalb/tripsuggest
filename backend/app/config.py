@@ -33,6 +33,9 @@ class Settings(BaseSettings):
 
     # --- Database ---
     database_url: str = "mysql+aiomysql://trips:trips@localhost:3306/tripsuggest"
+    # Cloud Run → Cloud SQL connects via unix socket (/cloudsql/<conn-name>);
+    # when set, the host portion of database_url is ignored by the driver.
+    database_unix_socket: str | None = None
     # Compose relies on infra/mysql/init.sql; create_all is for dev/test convenience.
     auto_create_tables: bool = True
 
