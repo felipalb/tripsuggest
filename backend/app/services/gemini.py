@@ -144,19 +144,26 @@ def parse_json_lenient(text: str) -> Any:
 
 def pydantic_to_schema(model: type[BaseModel]) -> dict:
     """JSON schema usable as Gemini response_schema (inlines $refs, strips
-    fields Gemini rejects: title/default/additionalProperties/...)."""
-    raw = model.model_json_schema()
+    fields Gemini rejects: title/default/additionalProperties/...).
 
-    def _resolve(node: Any, defs: dict) -> Any:
+    Keys directly under a ``properties`` dict are property NAMES, not schema
+    metadata — they must never be filtered (a field legitimately named
+    ``title``, like Activity.title, would otherwise vanish from properties
+    while remaining in ``required``, which Vertex rejects with 400).
+    """
+    raw = model.model_json_schema()
+    strip = {"title", "default", "additionalProperties", "$defs", "$schema", "examples"}
+
+    def _resolve(node: Any, defs: dict, in_properties: bool = False) -> Any:
         if isinstance(node, dict):
             if "$ref" in node:
                 ref = node["$ref"].split("/")[-1]
                 return _resolve(defs.get(ref, {}), defs)
             out = {}
             for k, v in node.items():
-                if k in {"title", "default", "additionalProperties", "$defs", "$schema", "examples"}:
+                if not in_properties and k in strip:
                     continue
-                out[k] = _resolve(v, defs)
+                out[k] = _resolve(v, defs, in_properties=(k == "properties"))
             return out
         if isinstance(node, list):
             return [_resolve(x, defs) for x in node]
