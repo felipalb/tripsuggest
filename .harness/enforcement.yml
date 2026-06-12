@@ -1,0 +1,71 @@
+version: "1.0"
+naming:
+  python_files:
+    pattern: "snake_case"
+    exceptions:
+      - "__init__.py"
+      - "Dockerfile"
+  swift_files:
+    pattern: "PascalCase"
+    exceptions: []
+  docs:
+    pattern: "UPPER_SNAKE_OR_KEBAB"
+    exceptions:
+      - "README.md"
+      - "AGENTS.md"
+      - "ARCHITECTURE.md"
+      - "DECISIONS.md"
+file_limits:
+  max_lines_soft: 650
+  max_lines_hard: 1000
+  generated_exempt:
+    - "docs/generated/**"
+    - "ios/TripSuggest.xcodeproj/**"
+imports:
+  boundary_check: true
+  dependency_rule: "forward_only"
+  source: ".harness/domains.yml"
+  rules:
+    - id: "ios-domain-purity"
+      scope: "ios/TripSuggest/Domain/**/*.swift"
+      banned_imports:
+        - "SwiftUI"
+        - "FoundationModels"
+        - "Observation"
+        - "Security"
+        - "UIKit"
+      violation_message: >
+        {file} imports {symbol}, violating Domain purity (Constitution II).
+        Fix: move framework code to Data/ or Presentation/, or add a protocol
+        seam in Domain. See: ARCHITECTURE.md#layer-rules.
+    - id: "foundation-models-allowlist"
+      scope: "ios/**/*.swift"
+      symbol: "FoundationModels"
+      allowed_files:
+        - "ios/TripSuggest/Data/AI/LocalAIAvailability.swift"
+        - "ios/TripSuggest/Data/AI/LocalItineraryGenerator.swift"
+      violation_message: >
+        {file} references FoundationModels outside the allowlist. Fix: use the
+        ItineraryGenerating / LocalAIAvailability seams. See: docs/AI_ROUTING.md.
+    - id: "backend-routes-no-orm"
+      scope: "backend/app/routes/**/*.py"
+      banned_imports:
+        - "app.db.models"
+      violation_message: >
+        {file} imports app.db.models, violating routes→services→db layering.
+        Fix: extend services/trip_store.py. See: ARCHITECTURE.md#layer-rules.
+model_ids:
+  allowed:
+    - "gemini-2.5-flash"
+  banned_code_patterns:
+    - "gemini-1.5"
+    - "gemini-2.0"
+  violation_message: >
+    Banned Gemini model id pattern found. Why: unavailable Flash families fail
+    at runtime in production (D-002). Fix: use settings.gemini_model_flash.
+secrets:
+  tracked_env_files_banned: true
+  violation_message: >
+    A .env file is tracked by git. Why: credentials must never be committed
+    (constitution Tech Stack). Fix: git rm --cached the file; document the
+    variable in backend/.env.example instead.

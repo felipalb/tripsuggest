@@ -1,0 +1,44 @@
+version: "1.0"
+agents_md:
+  style: "toc"
+  max_lines: 100
+  required_paths:
+    - "DECISIONS.md"
+    - "ARCHITECTURE.md"
+    - ".specify/memory/constitution.md"
+    - "specs/001-trip-itinerary-mvp/plan.md"
+    - ".harness/config.yml"
+docs_structure:
+  design_docs:
+    enabled: true
+    index: true
+    core_beliefs: true
+    path: "docs/design-docs"
+  exec_plans:
+    enabled: true
+    sections:
+      - active
+      - completed
+      - tech_debt
+    path: "docs/exec-plans"
+    active_source: "docs/exec-plans/active/index.md"
+  product_specs:
+    enabled: true
+    index: true
+    path: "docs/product-specs"
+    source_path: "specs"
+  references:
+    enabled: false
+progressive_disclosure:
+  required_sections:
+    - "Summary"
+    - "Key decisions"
+    - "Details"
+    - "Pointers"
+  applies_to: "docs/*.md"
+gardening:
+  cadence: "per-feature"
+  triggers:
+    - "spec merged → update product-specs index + active exec plan"
+    - "schema change → re-verify AI_ROUTING.md and data-model references"
+    - "monthly → quality.yml re-review"

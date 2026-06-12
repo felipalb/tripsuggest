@@ -1,0 +1,43 @@
+version: "1.0"
+scale: ["A", "B", "C", "D", "F"]
+dimensions:
+  - "code_quality"
+  - "test_coverage"
+  - "documentation"
+  - "observability"
+  - "reliability"
+  - "security"
+review_cadence: "monthly"
+domains:
+  itinerary-generation:
+    scores:
+      code_quality: "A"
+      test_coverage: "B"
+      documentation: "A"
+      observability: "C"
+      reliability: "B"
+      security: "B"
+    gaps:
+      - "No structured logging on iOS (os.Logger categories) — generation failures are silent beyond onLocalFailure."
+      - "On-device path has no integration test (requires iOS 26 device with Apple Intelligence enabled)."
+      - "5-day size gate is calibrated by estimate, not measurement."
+    notes: >
+      Router and fallback edges have full branch coverage; backend generator
+      covers fences/trim/garbage paths with fakes.
+    last_reviewed: "2026-06-11"
+  trip-library:
+    scores:
+      code_quality: "A"
+      test_coverage: "B"
+      documentation: "A"
+      observability: "C"
+      reliability: "B"
+      security: "B"
+    gaps:
+      - "Device-id scoping is honest-client security only — fine for MVP (D-004), revisit with auth."
+      - "No pagination on GET /trips; acceptable at MVP scale."
+      - "Optimistic delete revert in TripListViewModel lacks a user-facing failure toast."
+    notes: >
+      Idempotency, isolation, cascade, and round-trip equality covered by
+      pytest against the real ORM mapping (SQLite seam).
+    last_reviewed: "2026-06-11"

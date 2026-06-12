@@ -1,0 +1,63 @@
+version: "1.0"
+name: "TripSuggest"
+created: "2026-06-11"
+updated: "2026-06-11"
+maturity:
+  current_level: 2
+  label: "Map + Rules"
+  rationale: >
+    Greenfield repo bootstrapped with Spec Kit SDD, full knowledge layer, and
+    machine-readable architecture/enforcement rules from day one (agent-first
+    repos need boundaries before code volume). Level 3 (feedback) starts when
+    CI runs the validator and quality reviews recur.
+team_configuration: "agent-first"
+tech_stack:
+  languages:
+    - swift
+    - python
+    - yaml
+    - markdown
+  frameworks:
+    - swiftui
+    - foundation-models
+    - fastapi
+    - pydantic
+    - sqlalchemy
+    - google-genai
+  build:
+    - xcodegen
+    - docker-compose
+  test:
+    - xctest
+    - pytest
+  database:
+    - mysql8
+harness_components:
+  - knowledge
+  - architecture
+  - enforcement
+  - quality
+sources_of_truth:
+  active_plan: "specs/001-trip-itinerary-mvp/plan.md"
+  durable_decisions: "DECISIONS.md"
+  architecture: "ARCHITECTURE.md"
+  constitution: ".specify/memory/constitution.md"
+  product_specs: "specs/"
+  harness_specs: ".harness/"
+verification:
+  primary_command: "python3 scripts/validate_harness.py"
+  backend_command: "cd backend && pytest -q"
+  ios_build_command: "cd ios && ./bootstrap.sh"
+  ios_test_command: >
+    cd ios && xcodebuild -project TripSuggest.xcodeproj -scheme TripSuggest
+    -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.5' test
+escalation:
+  autonomous:
+    - "bug fixes inside an existing domain with passing gates"
+    - "doc gardening and tech-debt cleanups recorded in the tracker"
+    - "test additions"
+  requires_human:
+    - "changing the Gemini model id or auth mode (D-002)"
+    - "schema changes to MySQL tables (touches init.sql + models.py + DTOs)"
+    - "altering the routing/fallback topology (D-001)"
+    - "adding third-party dependencies"

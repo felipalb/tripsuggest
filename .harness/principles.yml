@@ -1,0 +1,110 @@
+version: "1.0"
+principles:
+  - id: "single-fallback-edge"
+    name: "One local→remote fallback edge"
+    description: "Only GenerateItineraryUseCase may fall back from on-device to backend generation."
+    rationale: >
+      Scattered fallbacks create unreproducible behavior matrices. One edge
+      means one place to test, log, and reason about (D-001).
+    enforcement: "test"
+    severity: "error"
+    examples:
+      good: "catch { onLocalFailure(error) } // inside GenerateItineraryUseCase only"
+      bad: "PlannerViewModel retrying RemoteItineraryGenerator after a local error"
+    violation_message: >
+      Fallback logic found outside GenerateItineraryUseCase. Why: the fallback
+      topology is a durable decision (D-001) — duplicating it forks behavior.
+      Fix: route all generation through GenerateItineraryUseCase.execute.
+      See: docs/AI_ROUTING.md.
+  - id: "foundation-models-stay-gated"
+    name: "FoundationModels symbols stay gated"
+    description: "FoundationModels may be imported only in Data/AI availability/generator files, behind canImport + @available(iOS 26)."
+    rationale: >
+      The iOS 17 baseline build must succeed everywhere; one stray import
+      breaks every device without Apple Intelligence.
+    enforcement: "ci"
+    severity: "error"
+    examples:
+      good: "#if canImport(FoundationModels) ... @available(iOS 26.0, *)"
+      bad: "import FoundationModels  // in a ViewModel"
+    violation_message: >
+      FoundationModels imported outside ios/TripSuggest/Data/AI/. Why: breaks
+      the iOS 17 baseline (Constitution I). Fix: move on-device AI code into
+      Data/AI behind canImport + @available gates and expose it via the
+      ItineraryGenerating seam. See: docs/AI_ROUTING.md.
+  - id: "gemini-model-pin"
+    name: "Gemini Flash is pinned"
+    description: "Only gemini-2.5-flash (via env config) — gemini-1.5*/2.0* are banned in code."
+    rationale: >
+      TheHighers production returns 404 for other Flash families; a plausible
+      model id that deploys-then-fails is worse than a build error (D-002).
+    enforcement: "ci"
+    severity: "error"
+    examples:
+      good: "gemini_model_flash: str = \"gemini-2.5-flash\""
+      bad: "model=\"gemini-1.5-flash\""
+    violation_message: >
+      Banned Gemini model id. Why: unavailable families fail at runtime, not
+      deploy (D-002). Fix: use settings.gemini_model_flash; change models via
+      GEMINI_MODEL_FLASH env. See: DECISIONS.md#d-002.
+  - id: "domain-purity"
+    name: "iOS Domain layer is pure Swift"
+    description: "ios/TripSuggest/Domain imports nothing beyond Foundation."
+    rationale: >
+      The Domain layer is the contract both AI paths and persistence must
+      satisfy; framework imports leak implementation pressure upward.
+    enforcement: "ci"
+    severity: "error"
+    examples:
+      good: "import Foundation  // only"
+      bad: "import SwiftUI  // in Domain/UseCases"
+    violation_message: >
+      Non-Foundation import in Domain/. Why: Constitution II forward-only
+      layering — Domain must stay framework-free. Fix: move the code to Data/
+      or Presentation/, or invert with a protocol seam in Domain.
+      See: ARCHITECTURE.md#layer-rules.
+  - id: "routes-never-touch-orm"
+    name: "Backend routes never touch ORM rows"
+    description: "backend/app/routes imports schemas and services, never app.db.models."
+    rationale: >
+      Routes own HTTP shape; persistence shape changes must not ripple into
+      handlers. trip_store.py is the only ORM consumer.
+    enforcement: "ci"
+    severity: "error"
+    examples:
+      good: "from app.services import trip_store"
+      bad: "from app.db.models import TripRow  # in a route"
+    violation_message: >
+      Route imports app.db.models. Why: breaks routes→services→db layering
+      (Constitution II). Fix: add/extend a function in services/trip_store.py
+      returning Pydantic shapes. See: ARCHITECTURE.md#layer-rules.
+  - id: "idempotent-creates"
+    name: "Retryable creates are idempotent"
+    description: "POST /trips requires X-Idempotency-Key support; clients send a stable key per save intent."
+    rationale: >
+      Mobile retry loops duplicate rows otherwise. Ported as a non-negotiable
+      from TheHighers.
+    enforcement: "test"
+    severity: "error"
+    examples:
+      good: "idempotencyKey fixed at ViewModel init, replayed on retry"
+      bad: "UUID() generated per request attempt"
+    violation_message: >
+      Create path without stable idempotency key. Why: network loss after a
+      successful POST duplicates trips. Fix: fix the key at intent creation
+      time and replay it. See: specs/001-trip-itinerary-mvp/contracts/api.md.
+  - id: "grounded-suggestions"
+    name: "AI output is suggestion-framed"
+    description: "Prompts forbid invented prices/addresses/guarantees; UI labels source and shows the confirmation disclaimer."
+    rationale: >
+      Confident hallucinations ruin real trips (Constitution IV); honesty is a
+      product requirement.
+    enforcement: "review"
+    severity: "error"
+    examples:
+      good: "\"nunca invente preços exatos\" in SYSTEM_INSTRUCTION + SourceBadge in UI"
+      bad: "prompt asking for exact ticket prices and opening hours"
+    violation_message: >
+      Generation prompt or UI drops grounding rules. Why: Constitution IV.
+      Fix: keep the grounding clauses in both prompts (backend generator.py,
+      iOS LocalItineraryGenerator) and the disclaimer + SourceBadge in UI.

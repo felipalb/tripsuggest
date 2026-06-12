@@ -1,0 +1,83 @@
+version: "1.0"
+layer_order:
+  - types
+  - config
+  - repo
+  - service
+  - runtime
+  - ui
+dependency_rule: "forward_only"
+notes: >
+  The source tree is platform-first (ios/, backend/). Domains are vertical
+  slices mapped across both platforms plus specs and tests. New code respects
+  the domain owner even when files live under platform directories.
+cross_cutting:
+  - name: "device-identity"
+    description: "Keychain UUID and X-Device-ID scoping of all trip data."
+    entry_point:
+      - "ios/TripSuggest/Data/Network/DeviceIdentity.swift"
+      - "backend/app/routes/trips.py"
+  - name: "gemini-provider"
+    description: "Gemini model access, auth modes, retry, and JSON mode."
+    entry_point:
+      - "backend/app/config.py"
+      - "backend/app/services/gemini.py"
+  - name: "error-envelope"
+    description: "Typed {code, message} errors end-to-end."
+    entry_point:
+      - "backend/app/errors.py"
+      - "ios/TripSuggest/Data/Network/APIClient.swift"
+  - name: "composition-root"
+    description: "Dependency injection — the only binding site."
+    entry_point:
+      - "ios/TripSuggest/App/AppContainer.swift"
+      - "backend/app/routes/itineraries.py#get_generator"
+domains:
+  - name: "itinerary-generation"
+    description: >
+      Preferences → day-by-day itinerary via on-device Foundation Models or
+      backend Gemini, with deterministic routing and a single fallback edge.
+    spec: "specs/001-trip-itinerary-mvp/spec.md"
+    layers:
+      types:
+        - "backend/app/schemas/itinerary.py"
+        - "ios/TripSuggest/Domain/Entities"
+        - "ios/TripSuggest/Data/DTOs"
+      config:
+        - "backend/app/config.py"
+      service:
+        - "backend/app/services/gemini.py"
+        - "backend/app/services/generator.py"
+        - "ios/TripSuggest/Data/AI"
+        - "ios/TripSuggest/Domain/UseCases/GenerateItineraryUseCase.swift"
+      runtime:
+        - "backend/app/routes/itineraries.py"
+      ui:
+        - "ios/TripSuggest/Presentation/Planner"
+        - "ios/TripSuggest/Presentation/Itinerary"
+    tests:
+      - "backend/tests/test_generate_route.py"
+      - "ios/TripSuggestTests/ItineraryRouterTests.swift"
+      - "ios/TripSuggestTests/GenerateItineraryUseCaseTests.swift"
+      - "ios/TripSuggestTests/DTOMappingTests.swift"
+  - name: "trip-library"
+    description: >
+      Saving, listing, opening, and deleting trips — idempotent creates,
+      device-scoped reads, MySQL persistence.
+    spec: "specs/001-trip-itinerary-mvp/spec.md"
+    layers:
+      types:
+        - "backend/app/schemas/trip.py"
+      repo:
+        - "backend/app/db"
+        - "ios/TripSuggest/Data/Repositories"
+      service:
+        - "backend/app/services/trip_store.py"
+        - "ios/TripSuggest/Domain/UseCases/TripUseCases.swift"
+      runtime:
+        - "backend/app/routes/trips.py"
+        - "infra/mysql/init.sql"
+      ui:
+        - "ios/TripSuggest/Presentation/Home"
+    tests:
+      - "backend/tests/test_trips_route.py"
