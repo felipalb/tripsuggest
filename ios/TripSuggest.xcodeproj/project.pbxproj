@@ -1,0 +1,671 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		088CC80627AAC0CC00D2C95D /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0503CAA4D9D4382C2AD7C1 /* Components.swift */; };
+		08C052D709251CB9C949C4FF /* GenerateItineraryUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D45DBB05260E85BCD0353D5 /* GenerateItineraryUseCaseTests.swift */; };
+		0BD81013F154401FE159C6CC /* ItineraryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06211DAFD27912C472035B09 /* ItineraryDetailView.swift */; };
+		1356DF1DB0AAEADD72C642B9 /* PlannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1695B695D739053B3B2AF76D /* PlannerViewModel.swift */; };
+		29AFE7DC30682456848B648D /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF693FBC58EE52249D171A0D /* Trip.swift */; };
+		2C7778F9605805F6AD3A6E00 /* GenerateItineraryUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7198073AC7AE95DAF540B3DD /* GenerateItineraryUseCase.swift */; };
+		2D05F09B306D13F989B890F9 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC6A9F8A110C876576D63EF /* APIClient.swift */; };
+		413751998C6081B8B5249DB2 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA046E691B9ED0634E7AAB8 /* AppContainer.swift */; };
+		431E497AB93BD46D8FF65312 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D6576FDD4A1835FC3E87AC /* AppConfig.swift */; };
+		461C008DD866CE31B7270B24 /* TripUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 415DEE67B79ABD02004CA0CE /* TripUseCases.swift */; };
+		4958ECEB70560F50D1040F32 /* TripSuggestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9139D39F4E41552F795E2F3 /* TripSuggestApp.swift */; };
+		4BA7EE902BB24C76EBD20AF1 /* LocalAIAvailability.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3665D388D462CAD737D4E4 /* LocalAIAvailability.swift */; };
+		4F221B8CF7B79FB4CF55FAA1 /* DeviceIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650C21FD31C84F2722746FD9 /* DeviceIdentity.swift */; };
+		580F08526AF4B8A3AB36CE47 /* DTOMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CE743AFE655846B82907A8 /* DTOMapping.swift */; };
+		716F04199CA74DF36EAC562E /* ItineraryRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE39B765BD6673A5E62CE4F /* ItineraryRouter.swift */; };
+		71DD912757C0070BDF47B8A6 /* ItineraryGenerating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5669631365C907B2BD2BFBD1 /* ItineraryGenerating.swift */; };
+		87FEED0010F1ED539D3EEECD /* TripListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98DF512E7F5A3D283878C8F8 /* TripListViewModel.swift */; };
+		9173574B632587CB13B227CD /* TripRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086A550C2BB01A4EEA1D7E43 /* TripRepositoryProtocol.swift */; };
+		9293B8B70E5491B75CADB021 /* ItineraryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6126BB29916F405CF346E2D /* ItineraryDetailViewModel.swift */; };
+		9BBE04907CEB638CB99D0F91 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E7C4498BC9897E64FAFD94 /* Theme.swift */; };
+		BCA1DEA0094FE40692EEC935 /* DTOMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E0D6F789B3F41EADCF82F4 /* DTOMappingTests.swift */; };
+		BEEE7D77355611213A9E8196 /* TripListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1AC37BC31ABCAD339D62613 /* TripListView.swift */; };
+		C2B01C42C9FADD9B6F3620B2 /* ItineraryRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 978283D757D686ED38C261C5 /* ItineraryRouterTests.swift */; };
+		C89749615044F507DA65972C /* PlannerFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902654F79F58A150E9958433 /* PlannerFormView.swift */; };
+		CBB01A282D3ADD5E25340E72 /* TravelPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B555179163663AE4E2F606E1 /* TravelPreferences.swift */; };
+		CC5FA398D66EB66398B54C13 /* Itinerary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC6B64119F6E9EC7E3E3FCC3 /* Itinerary.swift */; };
+		D4C511A7AA1A4A9BC7E793DA /* ItineraryDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB5B6560D86D140FE6BB2F6 /* ItineraryDTOs.swift */; };
+		DBCB65AF271C82F0D931D6BE /* LocalItineraryGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E1C4EA123844FC28287EB5 /* LocalItineraryGenerator.swift */; };
+		E9EA435ECDC7418B8BA77037 /* RemoteTripRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDB198EE4684F931AAE1C2C /* RemoteTripRepository.swift */; };
+		F075FDFF05F2A46772104BC2 /* RemoteItineraryGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E93BB2BDC8870B32CC93B /* RemoteItineraryGenerator.swift */; };
+		FF5A131AD61999E3EC033730 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A926B9D55695CF40E5C62E4C /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E01AF62C487BF56CDD455035 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BDE39CA6E4329545C7A84D80 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E679D7A7102560E6E077C5FD;
+			remoteInfo = TripSuggest;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06211DAFD27912C472035B09 /* ItineraryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryDetailView.swift; sourceTree = "<group>"; };
+		086A550C2BB01A4EEA1D7E43 /* TripRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRepositoryProtocol.swift; sourceTree = "<group>"; };
+		0CB5B6560D86D140FE6BB2F6 /* ItineraryDTOs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryDTOs.swift; sourceTree = "<group>"; };
+		1695B695D739053B3B2AF76D /* PlannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerViewModel.swift; sourceTree = "<group>"; };
+		37C5B811B094A7E32E9707E7 /* TripSuggest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TripSuggest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BE39B765BD6673A5E62CE4F /* ItineraryRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryRouter.swift; sourceTree = "<group>"; };
+		415DEE67B79ABD02004CA0CE /* TripUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripUseCases.swift; sourceTree = "<group>"; };
+		45D6576FDD4A1835FC3E87AC /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		4D45DBB05260E85BCD0353D5 /* GenerateItineraryUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerateItineraryUseCaseTests.swift; sourceTree = "<group>"; };
+		5669631365C907B2BD2BFBD1 /* ItineraryGenerating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryGenerating.swift; sourceTree = "<group>"; };
+		59C79B22C7C40146F6BBFADE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5A0503CAA4D9D4382C2AD7C1 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		650C21FD31C84F2722746FD9 /* DeviceIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIdentity.swift; sourceTree = "<group>"; };
+		6EC6A9F8A110C876576D63EF /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		70E0D6F789B3F41EADCF82F4 /* DTOMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DTOMappingTests.swift; sourceTree = "<group>"; };
+		7198073AC7AE95DAF540B3DD /* GenerateItineraryUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerateItineraryUseCase.swift; sourceTree = "<group>"; };
+		8EA046E691B9ED0634E7AAB8 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		902654F79F58A150E9958433 /* PlannerFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerFormView.swift; sourceTree = "<group>"; };
+		92E1C4EA123844FC28287EB5 /* LocalItineraryGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalItineraryGenerator.swift; sourceTree = "<group>"; };
+		92E7C4498BC9897E64FAFD94 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		978283D757D686ED38C261C5 /* ItineraryRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryRouterTests.swift; sourceTree = "<group>"; };
+		98DF512E7F5A3D283878C8F8 /* TripListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripListViewModel.swift; sourceTree = "<group>"; };
+		9EDB198EE4684F931AAE1C2C /* RemoteTripRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTripRepository.swift; sourceTree = "<group>"; };
+		A3CE743AFE655846B82907A8 /* DTOMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DTOMapping.swift; sourceTree = "<group>"; };
+		A6126BB29916F405CF346E2D /* ItineraryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryDetailViewModel.swift; sourceTree = "<group>"; };
+		A926B9D55695CF40E5C62E4C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AC6B64119F6E9EC7E3E3FCC3 /* Itinerary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Itinerary.swift; sourceTree = "<group>"; };
+		AD72573C4866A672CD16A1C9 /* TripSuggestTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TripSuggestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1AC37BC31ABCAD339D62613 /* TripListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripListView.swift; sourceTree = "<group>"; };
+		B555179163663AE4E2F606E1 /* TravelPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPreferences.swift; sourceTree = "<group>"; };
+		CE5C591B19351D3C4BCF3AAF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D43E93BB2BDC8870B32CC93B /* RemoteItineraryGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteItineraryGenerator.swift; sourceTree = "<group>"; };
+		D9139D39F4E41552F795E2F3 /* TripSuggestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripSuggestApp.swift; sourceTree = "<group>"; };
+		FC3665D388D462CAD737D4E4 /* LocalAIAvailability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAIAvailability.swift; sourceTree = "<group>"; };
+		FF693FBC58EE52249D171A0D /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		02CD94437AF1BCDCE60C5EA8 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				2CDF31AC7373DEA97B042284 /* Home */,
+				090247903F39EEF46ED08C47 /* Itinerary */,
+				AAA3210684810DBCA78B13C4 /* Planner */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		090247903F39EEF46ED08C47 /* Itinerary */ = {
+			isa = PBXGroup;
+			children = (
+				06211DAFD27912C472035B09 /* ItineraryDetailView.swift */,
+				A6126BB29916F405CF346E2D /* ItineraryDetailViewModel.swift */,
+			);
+			path = Itinerary;
+			sourceTree = "<group>";
+		};
+		102FCFBCAAD6C71A606AB603 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				5669631365C907B2BD2BFBD1 /* ItineraryGenerating.swift */,
+				086A550C2BB01A4EEA1D7E43 /* TripRepositoryProtocol.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		18ED154EE53B73DE408CE588 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				7198073AC7AE95DAF540B3DD /* GenerateItineraryUseCase.swift */,
+				415DEE67B79ABD02004CA0CE /* TripUseCases.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		1CCF25D3BD9C12B8E267EBE5 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				6EC6A9F8A110C876576D63EF /* APIClient.swift */,
+				650C21FD31C84F2722746FD9 /* DeviceIdentity.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		26D1FCFBB3B39FF398562960 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				37C5B811B094A7E32E9707E7 /* TripSuggest.app */,
+				AD72573C4866A672CD16A1C9 /* TripSuggestTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2CDF31AC7373DEA97B042284 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				B1AC37BC31ABCAD339D62613 /* TripListView.swift */,
+				98DF512E7F5A3D283878C8F8 /* TripListViewModel.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		2D1FCC33685AE0CE801D8B56 = {
+			isa = PBXGroup;
+			children = (
+				8BDDA1F14E2617600F47B03D /* TripSuggest */,
+				E07ED2C3ACF7161A41413E2C /* TripSuggestTests */,
+				26D1FCFBB3B39FF398562960 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3DE20986EA934A89E4265E22 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				A3CE743AFE655846B82907A8 /* DTOMapping.swift */,
+				0CB5B6560D86D140FE6BB2F6 /* ItineraryDTOs.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		4D22E46F8DAA91869544C839 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8EA046E691B9ED0634E7AAB8 /* AppContainer.swift */,
+				D9139D39F4E41552F795E2F3 /* TripSuggestApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5A910B47F3A49D72FF888767 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				E8523E6DB807F35A9F6146B2 /* AI */,
+				3DE20986EA934A89E4265E22 /* DTOs */,
+				1CCF25D3BD9C12B8E267EBE5 /* Network */,
+				CB8E249508F96A638C603468 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		8BDDA1F14E2617600F47B03D /* TripSuggest */ = {
+			isa = PBXGroup;
+			children = (
+				59C79B22C7C40146F6BBFADE /* Info.plist */,
+				4D22E46F8DAA91869544C839 /* App */,
+				B6B0087950EF5D0761C6867A /* Core */,
+				5A910B47F3A49D72FF888767 /* Data */,
+				9ADACFF9421549BB33DE7A9B /* Domain */,
+				02CD94437AF1BCDCE60C5EA8 /* Presentation */,
+				D7D15D953E5C3C7556A70AAC /* Resources */,
+			);
+			path = TripSuggest;
+			sourceTree = "<group>";
+		};
+		96FA4D15C301B4BA0A0D7F4B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				AC6B64119F6E9EC7E3E3FCC3 /* Itinerary.swift */,
+				B555179163663AE4E2F606E1 /* TravelPreferences.swift */,
+				FF693FBC58EE52249D171A0D /* Trip.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		9ADACFF9421549BB33DE7A9B /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				96FA4D15C301B4BA0A0D7F4B /* Entities */,
+				102FCFBCAAD6C71A606AB603 /* Repositories */,
+				18ED154EE53B73DE408CE588 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		AAA3210684810DBCA78B13C4 /* Planner */ = {
+			isa = PBXGroup;
+			children = (
+				902654F79F58A150E9958433 /* PlannerFormView.swift */,
+				1695B695D739053B3B2AF76D /* PlannerViewModel.swift */,
+			);
+			path = Planner;
+			sourceTree = "<group>";
+		};
+		B6B0087950EF5D0761C6867A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				45D6576FDD4A1835FC3E87AC /* AppConfig.swift */,
+				F0B936FA1477C27CB4AFA0A4 /* DesignSystem */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		CB8E249508F96A638C603468 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				9EDB198EE4684F931AAE1C2C /* RemoteTripRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		D7D15D953E5C3C7556A70AAC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A926B9D55695CF40E5C62E4C /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E07ED2C3ACF7161A41413E2C /* TripSuggestTests */ = {
+			isa = PBXGroup;
+			children = (
+				70E0D6F789B3F41EADCF82F4 /* DTOMappingTests.swift */,
+				4D45DBB05260E85BCD0353D5 /* GenerateItineraryUseCaseTests.swift */,
+				CE5C591B19351D3C4BCF3AAF /* Info.plist */,
+				978283D757D686ED38C261C5 /* ItineraryRouterTests.swift */,
+			);
+			path = TripSuggestTests;
+			sourceTree = "<group>";
+		};
+		E8523E6DB807F35A9F6146B2 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				3BE39B765BD6673A5E62CE4F /* ItineraryRouter.swift */,
+				FC3665D388D462CAD737D4E4 /* LocalAIAvailability.swift */,
+				92E1C4EA123844FC28287EB5 /* LocalItineraryGenerator.swift */,
+				D43E93BB2BDC8870B32CC93B /* RemoteItineraryGenerator.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		F0B936FA1477C27CB4AFA0A4 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				5A0503CAA4D9D4382C2AD7C1 /* Components.swift */,
+				92E7C4498BC9897E64FAFD94 /* Theme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		73074AC5DD64CD1C20288E95 /* TripSuggestTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A80F55111660C7F92AEA351 /* Build configuration list for PBXNativeTarget "TripSuggestTests" */;
+			buildPhases = (
+				6A6D7BB8EB828FB95849FFCB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EA0AC24256C196EE4CF3F54F /* PBXTargetDependency */,
+			);
+			name = TripSuggestTests;
+			packageProductDependencies = (
+			);
+			productName = TripSuggestTests;
+			productReference = AD72573C4866A672CD16A1C9 /* TripSuggestTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E679D7A7102560E6E077C5FD /* TripSuggest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BAC62E54440255E845683531 /* Build configuration list for PBXNativeTarget "TripSuggest" */;
+			buildPhases = (
+				8B0CFB21D66340507AF09153 /* Sources */,
+				3B6CCBFD936BBF310E07A241 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TripSuggest;
+			packageProductDependencies = (
+			);
+			productName = TripSuggest;
+			productReference = 37C5B811B094A7E32E9707E7 /* TripSuggest.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BDE39CA6E4329545C7A84D80 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					73074AC5DD64CD1C20288E95 = {
+						DevelopmentTeam = "";
+					};
+					E679D7A7102560E6E077C5FD = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A2398D7D3C879E810C10922D /* Build configuration list for PBXProject "TripSuggest" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2D1FCC33685AE0CE801D8B56;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E679D7A7102560E6E077C5FD /* TripSuggest */,
+				73074AC5DD64CD1C20288E95 /* TripSuggestTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3B6CCBFD936BBF310E07A241 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF5A131AD61999E3EC033730 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A6D7BB8EB828FB95849FFCB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCA1DEA0094FE40692EEC935 /* DTOMappingTests.swift in Sources */,
+				08C052D709251CB9C949C4FF /* GenerateItineraryUseCaseTests.swift in Sources */,
+				C2B01C42C9FADD9B6F3620B2 /* ItineraryRouterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B0CFB21D66340507AF09153 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D05F09B306D13F989B890F9 /* APIClient.swift in Sources */,
+				431E497AB93BD46D8FF65312 /* AppConfig.swift in Sources */,
+				413751998C6081B8B5249DB2 /* AppContainer.swift in Sources */,
+				088CC80627AAC0CC00D2C95D /* Components.swift in Sources */,
+				580F08526AF4B8A3AB36CE47 /* DTOMapping.swift in Sources */,
+				4F221B8CF7B79FB4CF55FAA1 /* DeviceIdentity.swift in Sources */,
+				2C7778F9605805F6AD3A6E00 /* GenerateItineraryUseCase.swift in Sources */,
+				CC5FA398D66EB66398B54C13 /* Itinerary.swift in Sources */,
+				D4C511A7AA1A4A9BC7E793DA /* ItineraryDTOs.swift in Sources */,
+				0BD81013F154401FE159C6CC /* ItineraryDetailView.swift in Sources */,
+				9293B8B70E5491B75CADB021 /* ItineraryDetailViewModel.swift in Sources */,
+				71DD912757C0070BDF47B8A6 /* ItineraryGenerating.swift in Sources */,
+				716F04199CA74DF36EAC562E /* ItineraryRouter.swift in Sources */,
+				4BA7EE902BB24C76EBD20AF1 /* LocalAIAvailability.swift in Sources */,
+				DBCB65AF271C82F0D931D6BE /* LocalItineraryGenerator.swift in Sources */,
+				C89749615044F507DA65972C /* PlannerFormView.swift in Sources */,
+				1356DF1DB0AAEADD72C642B9 /* PlannerViewModel.swift in Sources */,
+				F075FDFF05F2A46772104BC2 /* RemoteItineraryGenerator.swift in Sources */,
+				E9EA435ECDC7418B8BA77037 /* RemoteTripRepository.swift in Sources */,
+				9BBE04907CEB638CB99D0F91 /* Theme.swift in Sources */,
+				CBB01A282D3ADD5E25340E72 /* TravelPreferences.swift in Sources */,
+				29AFE7DC30682456848B648D /* Trip.swift in Sources */,
+				BEEE7D77355611213A9E8196 /* TripListView.swift in Sources */,
+				87FEED0010F1ED539D3EEECD /* TripListViewModel.swift in Sources */,
+				9173574B632587CB13B227CD /* TripRepositoryProtocol.swift in Sources */,
+				4958ECEB70560F50D1040F32 /* TripSuggestApp.swift in Sources */,
+				461C008DD866CE31B7270B24 /* TripUseCases.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EA0AC24256C196EE4CF3F54F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E679D7A7102560E6E077C5FD /* TripSuggest */;
+			targetProxy = E01AF62C487BF56CDD455035 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0049412C1D7313F32AA7FC41 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = TripSuggest/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.felipe.tripsuggest;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		76E4082DEFD40742B9758BEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		791C5E320CBEC78833A8607A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = TripSuggest/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.felipe.tripsuggest;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AEBAE931786BD560BF58C24A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		B31489CEE6C08723B7B82EA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = TripSuggestTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.felipe.tripsuggest.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripSuggest.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TripSuggest";
+			};
+			name = Release;
+		};
+		C32198FC18A9176ECFE24CB9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = TripSuggestTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.felipe.tripsuggest.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripSuggest.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TripSuggest";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A80F55111660C7F92AEA351 /* Build configuration list for PBXNativeTarget "TripSuggestTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C32198FC18A9176ECFE24CB9 /* Debug */,
+				B31489CEE6C08723B7B82EA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A2398D7D3C879E810C10922D /* Build configuration list for PBXProject "TripSuggest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76E4082DEFD40742B9758BEB /* Debug */,
+				AEBAE931786BD560BF58C24A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BAC62E54440255E845683531 /* Build configuration list for PBXNativeTarget "TripSuggest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0049412C1D7313F32AA7FC41 /* Debug */,
+				791C5E320CBEC78833A8607A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BDE39CA6E4329545C7A84D80 /* Project object */;
+}
