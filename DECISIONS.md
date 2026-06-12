@@ -3,6 +3,20 @@
 Long-lived decisions that survive individual specs. Add new entries at the top
 with an id, date, and rationale; never delete — supersede.
 
+## D-006 (2026-06-11) — Production runs on Cloud Run + Cloud SQL (the-highers-prod)
+
+Service `tripsuggest-api` (Cloud Run, us-central1, scale-to-zero) + instance
+`tripsuggest-mysql` (Cloud SQL MySQL 8, db-f1-micro) in the existing
+`the-highers-prod` GCP project — reusing its enabled APIs and the default
+compute SA (`roles/editor` covers Vertex + Cloud SQL). Gemini runs via Vertex
+AI (`USE_VERTEX=true`), so no API key exists anywhere. DB connection uses the
+Cloud SQL unix socket (`DATABASE_UNIX_SOCKET`); schema is created by the app
+(`AUTO_CREATE_TABLES=true`). URL:
+`https://tripsuggest-api-338293225583.us-central1.run.app`. Known quirk:
+Google Frontend intercepts `/healthz` on `*.run.app` — use `/api/v1/health`.
+Cost driver is the always-on Cloud SQL instance (~US$10/mês); delete
+`tripsuggest-mysql` to stop it.
+
 ## D-005 (2026-06-11) — Tests never require live infrastructure
 
 Backend tests run the identical SQLAlchemy mapping on in-memory SQLite

@@ -33,16 +33,16 @@ Preferências ─▶ ItineraryRouter ──▶ on-device (Foundation Models, ≤
 
 ## Rodando
 
-Guia completo: [specs/001-trip-itinerary-mvp/quickstart.md](specs/001-trip-itinerary-mvp/quickstart.md).
-TL;DR:
+**Produção (já no ar)**: a API roda em Cloud Run + Cloud SQL —
+`https://tripsuggest-api-338293225583.us-central1.run.app` — e o app iOS já
+aponta para ela. Basta:
 
 ```bash
-# backend + MySQL
-cd infra && GEMINI_API_KEY=sua-chave docker compose up --build
-
-# app iOS
 cd ios && ./bootstrap.sh && open TripSuggest.xcodeproj
 ```
+
+Guia completo (incl. backend local com Docker):
+[specs/001-trip-itinerary-mvp/quickstart.md](specs/001-trip-itinerary-mvp/quickstart.md).
 
 ## Desenvolvimento
 

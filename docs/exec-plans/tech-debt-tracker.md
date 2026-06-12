@@ -11,6 +11,9 @@ move resolved items to the bottom with the resolving commit.
 
 ## P2
 
+- **DB password em env var do Cloud Run** (2026-06-11). A senha do MySQL vive
+  em `--set-env-vars` (visível no console). Migrar para Secret Manager +
+  `--set-secrets` quando houver mais um segredo.
 - **DDL/ORM dual maintenance** (2026-06-11). `infra/mysql/init.sql` mirrors
   `backend/app/db/models.py` by hand. Consider Alembic migrations as the single
   source once schema churn starts.

@@ -27,7 +27,7 @@ targets:
     info:
       path: TripSuggest/Info.plist
       properties:
-        API_BASE_URL: http://localhost:8000
+        API_BASE_URL: https://tripsuggest-api-338293225583.us-central1.run.app
         CFBundleDisplayName: TripSuggest
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"

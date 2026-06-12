@@ -52,7 +52,10 @@ def create_app() -> FastAPI:
             content={"code": "validation_error", "message": str(exc.errors()[:3])},
         )
 
-    @app.get("/healthz", tags=["meta"])
+    # NOTE: Google Frontend intercepts /healthz on *.run.app and answers 404
+    # before the container — keep /api/v1/health as the externally reachable one.
+    @app.get("/healthz", tags=["meta"], include_in_schema=False)
+    @app.get("/api/v1/health", tags=["meta"])
     async def healthz() -> dict:
         return {"status": "ok"}
 

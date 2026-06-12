@@ -1,5 +1,17 @@
 # Quickstart — TripSuggest MVP
 
+## Produção (já no ar)
+
+API: `https://tripsuggest-api-338293225583.us-central1.run.app` (Cloud Run +
+Cloud SQL, ver DECISIONS.md D-006). O app iOS já aponta para ela por padrão
+(`API_BASE_URL` em `ios/project.yml`). Health check: `GET /api/v1/health`.
+Redeploy:
+
+```bash
+gcloud run deploy tripsuggest-api --source backend \
+  --project the-highers-prod --region us-central1   # demais flags preservadas da revisão anterior
+```
+
 ## Backend (local, no Docker)
 
 ```bash
